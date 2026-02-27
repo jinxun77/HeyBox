@@ -1,0 +1,18 @@
+name: HeyBox Auto Checkin
+
+on:
+  schedule:
+    - cron: '0 0 * * *' # 每天凌晨 8 点执行 (UTC+8)
+  workflow_dispatch: # 支持手动触发
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+      - name: Run Script
+        run: |
+          curl -X POST "https://api.xiaoheihe.cn/task/sign" \
+          -H "Cookie: ${{ secrets.HEYBOX_COOKIE }}" \
+          -H "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
